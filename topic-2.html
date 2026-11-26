@@ -10,18 +10,42 @@
 
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
-
-    <link
-      rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
     <style>
+      /* Like the "friend" project: the page is a 16:9 area. On a shorter window it scrolls
+         (the scrollbar is hidden) instead of cutting the picture. */
+      :root {
+        --u: 1vw;
+      }
+
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      html {
+        height: 100%;
+      }
+
+      body {
+        position: relative;
+        height: max(100vh, 56.25vw);
+        overflow: hidden auto;
+        scrollbar-width: none;
+      }
+
+      /* these scroll with the page instead of staying on the screen */
+      .home-btn,
+      .language-container,
+      .pages {
+        position: absolute;
+      }
+
       .page-title {
         position: absolute;
-        top: 1.5vw !important;
+        /* anchored to the cloud centre (47%), so it moves with it on any window shape */
+        top: calc(47% - 24.9 * var(--u)) !important;
         left: 50%;
         width: 35%;
         text-align: center;
@@ -57,8 +81,8 @@
         position: absolute;
         top: 47%;
         left: 50%;
-        width: 35vw;
-        height: 26vw;
+        width: calc(56 * var(--u));
+        height: calc(41.6 * var(--u));
         transform: translate(-50%, -50%);
         z-index: 5;
       }
@@ -68,8 +92,8 @@
         width: 22%;
         display: block;
         object-fit: contain;
-        top: 20vw;
-        left: 29vw;
+        top: calc(33 * var(--u));
+        left: calc(36 * var(--u));
         z-index: 1000;
       }
 
@@ -78,17 +102,7 @@
         position: absolute;
         inset: 0;
 
-        -webkit-mask-image: url("./assets/images/title.png");
-        mask-image: url("./assets/images/title.png");
-
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-
-        -webkit-mask-position: center;
-        mask-position: center;
-
-        -webkit-mask-size: 100% 100%;
-        mask-size: 100% 100%;
+        clip-path: url(#cloud-clip);
       }
 
       .video-border-layer {
@@ -124,23 +138,29 @@
       .nav-btn {
         position: absolute;
         top: 47%;
-        width: 3vw;
-        height: 3vw;
-        border-radius: 50%;
-        border: 0.18vw solid rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.25);
-        color: white;
-        font-size: 1vw;
+        width: 3.5vw;
+        height: 3.5vw;
+        padding: 0;
+        border: none;
+        background: transparent;
+        line-height: 0;
         display: flex;
         justify-content: center;
         align-items: center;
         z-index: 20;
         cursor: pointer;
-        transition: all 0.4s ease;
+        transition: transform 0.3s ease;
       }
 
-      .nav-btn i {
-        font-size: 1.5vw;
+      .nav-btn img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .nav-btn:hover {
+        transform: scale(1.1);
       }
 
       .prev-btn {
@@ -151,33 +171,16 @@
         right: 21vw;
       }
 
-      .nav-btn .double-arrow {
-        display: none;
-      }
-
-      .nav-btn:hover {
-        background: white;
-        color: gray;
-      }
-
-      .nav-btn:hover .single-arrow {
-        display: none;
-      }
-
-      .nav-btn:hover .double-arrow {
-        display: block;
-      }
-
       .content-text {
         position: absolute;
         left: 50%;
-        bottom: 2vw;
+        bottom: 2.5vw;
         width: auto;
         min-width: 20vw;
-        max-width: 45vw;
+        max-width: 58vw;
         border: 0.3vw solid #f6cb99;
         border-radius: 1vw;
-        height: 6vw;
+        height: 9vw;
         transform: translateX(-50%);
         z-index: 10;
         text-align: center;
@@ -185,7 +188,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0 1vw;
+        padding: 0.4vw 1.5vw;
         background-color: rgba(245, 40, 146, 48%);
         backdrop-filter: blur(1vw);
         -webkit-backdrop-filter: blur(1vw);
@@ -240,6 +243,7 @@
   </head>
 
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="cloud-clip" clipPathUnits="objectBoundingBox"><path transform="translate(0.12092 0) scale(0.00080570 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath></defs></svg>
     <a class="home-button home-btn" href="index.html">
       <img src="./assets/images/home-btn.png" alt="" />
     </a>
@@ -255,15 +259,14 @@
     </div>
 
     <div class="pages">
-      <a href="topic-1.html" class="page" data-lang-key="num-1"></a>
-      <a href="topic-2.html" class="page active" data-lang-key="num-2"></a>
-      <a href="topic-3.html" class="page" data-lang-key="num-3"></a>
+      <a href="topic-1.html" class="page"><span data-lang-key="num-1"></span><em class="page-tip" data-lang-key="title-1"></em></a>
+      <a href="topic-2.html" class="page active"><span data-lang-key="num-2"></span><em class="page-tip" data-lang-key="title-2"></em></a>
+      <a href="topic-3.html" class="page"><span data-lang-key="num-3"></span><em class="page-tip" data-lang-key="title-3"></em></a>
     </div>
 
     <div class="main">
       <button class="nav-btn prev-btn">
-        <i class="fa-solid fa-angle-left single-arrow"></i>
-        <i class="fa-solid fa-angles-left double-arrow"></i>
+        <img src="./assets/images/prev.png" alt="Previous" />
       </button>
 
       <div class="video-container">
@@ -276,6 +279,7 @@
               <div class="swiper-slide">
                 <video
                   src="./assets/videos/topic-2/topic 3_P2_SP1 v1.mp4"
+                  preload="auto"
                   muted
                   loop
                   playsinline
@@ -285,6 +289,7 @@
               <div class="swiper-slide">
                 <video
                   src="./assets/videos/topic-2/topic 3_P2_SP2.mp4"
+                  preload="none"
                   muted
                   loop
                   playsinline
@@ -294,6 +299,7 @@
               <div class="swiper-slide">
                 <video
                   src="./assets/videos/topic-2/make_suttle_mothin_simple._202605041812.mp4"
+                  preload="none"
                   muted
                   loop
                   playsinline
@@ -305,8 +311,7 @@
       </div>
 
       <button class="nav-btn next-btn">
-        <i class="fa-solid fa-angle-right single-arrow"></i>
-        <i class="fa-solid fa-angles-right double-arrow"></i>
+        <img src="./assets/images/next.png" alt="Next" />
       </button>
 
       <div class="content-text">
@@ -355,6 +360,7 @@
           video.currentTime = 0;
 
           if (index === videoSwiper.activeIndex) {
+            video.preload = "auto";
             video.play();
           }
         });
@@ -392,8 +398,8 @@
 
         const vwUnit = window.innerWidth / 100;
         const minW = 10 * vwUnit;
-        const maxW = 55 * vwUnit;
-        const newWidth = Math.min(maxW, Math.max(minW, textWidth + 4 * vwUnit));
+        const maxW = 56 * vwUnit;
+        const newWidth = Math.min(maxW, Math.max(minW, textWidth + 4.5 * vwUnit));
 
         document.querySelector(".content-text").style.width = newWidth + "px";
       }
@@ -432,6 +438,8 @@
       });
     </script>
 
+    <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/sound.js"></script>
   </body>
 </html>

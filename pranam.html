@@ -4,35 +4,184 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-lang-key="pranam"></title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
     <link rel="stylesheet" href="./assets/css/style.css" />
-    <style></style>
-  </head>
-  <body>
-    <a href="topic-3.html" class="back-btn">
-      <i class="fa-solid fa-arrow-left"></i>
-    </a>
+    <style>
+      /* Pranam page, laid out like the "Who should be your friend" one:
+         a 16:9 stage (centred, fits any window) with the card, a white disc + ring,
+         a rounded video box, the title and the Home pill, all placed in % of the stage. */
+      html,
+      body {
+        overflow: hidden;
+      }
 
+      .stage {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(100vw, 177.78vh);
+        aspect-ratio: 16 / 9;
+        transform: translate(-50%, -50%);
+        container-type: inline-size; /* 1cqw = 1% of the stage width */
+      }
+
+      .stage-item {
+        position: absolute;
+        line-height: 0;
+      }
+
+      .stage-item img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .pranam-card {
+        width: 38.339%;
+        left: 31.268%;
+        top: 14.4898%;
+      }
+
+      .pranam-disc,
+      .pranam-ring {
+        width: 29.573%;
+        left: 35.474%;
+        top: 21.9657%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+
+      .pranam-disc {
+        background: #fff;
+        box-shadow: inset 0 0.221cqw 1.395cqw rgba(0, 0, 0, 0.25);
+      }
+
+      .pranam-ring {
+        border: 0.7523cqw solid #5cacb8;
+        box-shadow: 0 0 0 0.104cqw #5cacb8, 0 0.208cqw 0.104cqw 0.104cqw rgba(0, 0, 0, 0.25);
+        pointer-events: none;
+      }
+
+      /* rounded white box that holds the video (415:464) */
+      .pranam-video {
+        width: 22.448%;
+        left: 39.036%;
+        top: 25.9259%;
+        aspect-ratio: 415 / 464;
+        overflow: hidden;
+        border-radius: 7.526cqw;
+        background: #fff;
+      }
+
+      .pranam-video video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+        mask-composite: intersect;
+      }
+
+      .pranam-title {
+        left: 50.26%;
+        top: 18.1481%;
+        transform: translate(-50%, -50%);
+        z-index: 15;
+        font-family: "BalooRegular", sans-serif;
+        font-weight: 700;
+        font-size: 4cqw;
+        line-height: 6cqw;
+        color: #ef6348;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      body[data-lang="hi"] .pranam-title,
+      body[data-lang="gu"] .pranam-title {
+        font-size: 3.2cqw;
+      }
+
+      /* Home pill */
+      .stage .home-btn-1 {
+        position: absolute;
+        width: 18.638%;
+        left: 41.273%;
+        top: 75.8787%;
+        display: block;
+        line-height: 0;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+        z-index: 15;
+      }
+
+      .stage .home-btn-1:hover {
+        transform: scale(1.1);
+      }
+
+      .stage .home-btn-1 img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .stage .home-btn-1 span {
+        position: absolute;
+        left: 60%;
+        top: 52.4%;
+        transform: translate(-50%, -50%);
+        font-family: "BalooRegular", sans-serif;
+        font-weight: 700;
+        font-size: 3.099cqw;
+        line-height: 3.099cqw;
+        color: #fff;
+        white-space: nowrap;
+        text-align: center;
+      }
+
+      /* back arrow: same spot and size as the home button on the other pages
+         (fixed to the screen, outside the centred stage) */
+      .back-btn {
+        position: fixed;
+        left: 4%;
+        top: 2.5vw;
+        width: 3.5vw;
+        z-index: 30;
+      }
+    </style>
+  </head>
+  <body data-load-sound="pranam">
     <div class="language-container">
       <div class="english active">E</div>
       <div class="hindi">H</div>
       <div class="gujrati">G</div>
     </div>
 
-    <div class="pranam-container">
-      <div class="pranam-img">
-        <span data-lang-key="pranam"></span>
+    <a href="topic-3.html" class="back-btn">
+      <img src="./assets/images/back.png" alt="Back" />
+    </a>
+
+    <div class="stage">
+      <div class="stage-item pranam-card">
         <img src="./assets/images/pranam-img.png" alt="" />
       </div>
-      <a href="index.html" class="home-btn-1">
+      <div class="stage-item pranam-disc"></div>
+      <div class="stage-item pranam-ring"></div>
+      <div class="stage-item pranam-video">
+        <video src="./assets/videos/pranam.mp4" preload="auto" autoplay muted loop playsinline></video>
+      </div>
+      <h1 class="stage-item pranam-title" data-lang-key="pranam"></h1>
+
+      <a class="stage-item home-btn-1" href="index.html">
+        <img src="./assets/images/home-btn-1.png" alt="Home" />
         <span data-lang-key="home"></span>
-        <img src="./assets/images/home-btn-1.png" alt="" />
       </a>
     </div>
 
+    <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/sound.js"></script>
   </body>
 </html>

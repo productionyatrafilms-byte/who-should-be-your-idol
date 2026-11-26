@@ -79,8 +79,7 @@ function isPageRefresh() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  fetch("./assets/json/data.json")
-    .then((res) => res.json())
+  Promise.resolve(window.idolData)
     .then((data) => {
       translations = data;
 

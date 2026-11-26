@@ -55,17 +55,13 @@
       position: absolute;
       inset: 0;
 
-      -webkit-mask-image: url("./assets/images/title.png");
-      mask-image: url("./assets/images/title.png");
+      clip-path: url(#cloud-clip);
+    }
 
-      -webkit-mask-size: 100% 100%;
-      mask-size: 100% 100%;
-
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-
-      -webkit-mask-position: center;
-      mask-position: center;
+    /* the middle cloud has a narrower frame, so it gets its own clip */
+    .topic-2 .topic-white-border,
+    .topic-2 .topic-video-mask {
+      clip-path: url(#cloud-clip-2);
     }
 
     .topic-white-border {
@@ -89,6 +85,7 @@
   </style>
 
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="cloud-clip" clipPathUnits="objectBoundingBox"><path transform="translate(0.15207 0) scale(0.00073950 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath><clipPath id="cloud-clip-2" clipPathUnits="objectBoundingBox"><path transform="translate(0.06508 0) scale(0.00092437 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath></defs></svg>
     <a class="home-button home-btn" href="index.html">
       <img src="./assets/images/home-btn.png" alt="" />
     </a>
@@ -173,6 +170,20 @@
     </main>
 
     <script>
+      /* the layout is a 16:9 composition: on shorter windows scale it down so nothing is cut off at the top */
+      (function () {
+        const stage = document.querySelector("main");
+        function fit() {
+          const s = Math.min(1, window.innerHeight / ((window.innerWidth * 9) / 16));
+          stage.style.transformOrigin = "50% 100%";
+          stage.style.transform = "translateX(-50%) scale(" + s + ")";
+        }
+        fit();
+        window.addEventListener("resize", fit);
+      })();
+    </script>
+
+    <script>
       const main = document.querySelector("main");
       const topics = document.querySelectorAll(".topic");
 
@@ -207,6 +218,8 @@
       });
     </script>
 
+    <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/sound.js"></script>
   </body>
 </html>
