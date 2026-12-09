@@ -343,45 +343,34 @@ main.hover-topic-3 .eye-2 {
   cursor: pointer;
 }
 
-/* positions and sizes taken from the Figma frame (16:9) */
+/* positions taken from the Figma frame (16:9): centre of each container, as % of main (70vw x 50vw) */
 .topic-1 {
-  left: 19.4%;
-  top: 36%;
-  transform: translate(-50%, -50%) scale(1.5);
+  left: 20.3%;
+  top: 29%;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .topic-2 {
-  top: 3.6%;
-  left: 47%;
-  transform: translate(-50%, -50%) scale(1.35);
+  left: 50.7%;
+  top: 3.8%;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .topic-3 {
-  top: 31.4%;
-  left: 74.7%;
-  transform: translate(-50%, -50%) scale(1.55);
+  left: 78.4%;
+  top: 29%;
+  transform: translate(-50%, -50%) scale(1);
 }
 
-.topic-1:hover {
-  transform: translate(-50%, -50%) scale(1.65);
-}
-
-.topic-2:hover {
-  transform: translate(-50%, -50%) scale(1.49);
-}
-
+.topic-1:hover,
+.topic-2:hover,
 .topic-3:hover {
-  transform: translate(-50%, -50%) scale(1.7);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .topic-frame {
   position: relative;
-  width: 90%;
-}
-
-.topic-2 .topic-frame {
-  width: 80%;
-  margin: auto;
+  width: 100%;
 }
 
 .title-border {
@@ -394,38 +383,37 @@ main.hover-topic-3 .eye-2 {
 
 
 
-/* thought-bubble trails: big bubble next to the cloud, small one toward the boy's head */
+/* thought-bubble trails: small bubbles between each container and the boy (placed to match Figma) */
 .topic .dots {
   position: absolute;
-  width: 20% !important;
+  width: 3.2vw !important;
   z-index: 25;
   pointer-events: none;
 }
 
-.topic-1 .dots {
-  top: 11vw;
-  right: 3vw;
-  width: 25% !important;
-  transform: translateY(-50%);
-}
-
-.topic-2 .dots {
-  left: 9.8vw;
-  top: 14.8vw;
-  transform: translate(-50%, -50%) rotate(70deg);
-}
-
-.topic-3 .dots {
+.topic.topic-1 .dots {
   top: 12vw;
-  left: 3vw;
-  width: 25% !important;
-  transform: rotate(160deg);
+  left: 21.2vw;
+  right: auto;
+  transform: none;
+}
+
+.topic.topic-2 .dots {
+  top: 13.3vw;
+  left: 8.1vw;
+  transform: rotate(115deg);
+}
+
+.topic.topic-3 .dots {
+  top: 12vw;
+  left: -2.9vw;
+  transform: none;
 }
 
 .topic span {
   position: absolute;
   width: 60%;
-  font-size: 1.7vw;
+  font-size: 1.6vw;
   font-family: "OleoScript";
   color: white;
   line-height: 1.2;
@@ -450,32 +438,33 @@ main.hover-topic-3 .eye-2 {
   text-wrap: balance;
 }
 
-/* the width is the same at rest and on hover, so the text never re-wraps while it slides */
+/* the width is the same at rest and on hover, so the text never re-wraps while it slides.
+   boxes are wide enough for a two-line title; the near edge stays 1.5vw from the container */
 .topic-1 span {
   text-align: right;
-  width: 42%;
+  width: 17vw;
 }
 
 .topic-2 span {
   text-align: center;
-  width: 59%;
+  width: 20vw;
 }
 
 .topic-3 span {
   text-align: left;
-  width: 55%;
+  width: 17vw;
 }
 
 .topic-1:hover span {
-  left: -2.6vw;
+  left: -10vw;
 }
 
 .topic-2:hover span {
-  left: 21.8vw;
+  left: 30.5vw;
 }
 
 .topic-3:hover span {
-  left: 24.2vw;
+  left: 31.5vw;
 }
 
 .pages {

@@ -36,12 +36,18 @@
       text-shadow: 0.2vw 0.2vw 0.1vw rgba(0, 0, 0, 0.76);
     }
 
+    /* container sizes taken from the Figma frame */
     .topic {
       position: absolute;
       display: block;
-      width: 22vw;
-      height: 15vw;
+      width: 21.5vw;
+      height: 14.8vw;
       text-decoration: none;
+    }
+
+    .topic-2 {
+      width: 19vw;
+      height: 12.8vw;
     }
 
     .topic-frame {
@@ -50,30 +56,16 @@
       height: 100%;
     }
 
-    .topic-white-border,
+    /* rounded pill with a #ffd19a border (replaces the old cloud shape) */
     .topic-video-mask {
       position: absolute;
       inset: 0;
-
-      clip-path: url(#cloud-clip);
-    }
-
-    /* the middle cloud has a narrower frame, so it gets its own clip */
-    .topic-2 .topic-white-border,
-    .topic-2 .topic-video-mask {
-      clip-path: url(#cloud-clip-2);
-    }
-
-    .topic-white-border {
-      background-color: #ffd19a;
-      transform: scale(1.04);
-      z-index: 1;
-    }
-
-    .topic-video-mask {
-      transform: scale(1);
       z-index: 5;
       overflow: hidden;
+      box-sizing: border-box;
+      border: 0.4vw solid #ffd19a;
+      border-radius: 40% / 50%;
+      box-shadow: 0 0 0.7vw rgba(255, 209, 154, 0.6);
     }
 
     .topic-video-mask video {
@@ -85,7 +77,6 @@
   </style>
 
   <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="cloud-clip" clipPathUnits="objectBoundingBox"><path transform="translate(0.15207 0) scale(0.00073950 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath><clipPath id="cloud-clip-2" clipPathUnits="objectBoundingBox"><path transform="translate(0.06508 0) scale(0.00092437 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath></defs></svg>
     <a class="home-button home-btn" href="index.html">
       <img src="./assets/images/home-btn.png" alt="" />
     </a>
@@ -113,8 +104,6 @@
 
       <a class="topic topic-1" href="topic-1.html">
         <div class="topic-frame">
-          <div class="topic-white-border"></div>
-
           <div class="topic-video-mask">
             <video
               src="./assets/videos/1.mp4"
@@ -132,8 +121,6 @@
 
       <a class="topic topic-2" href="topic-2.html">
         <div class="topic-frame">
-          <div class="topic-white-border"></div>
-
           <div class="topic-video-mask">
             <video
               src="./assets/videos/2.mp4"
@@ -151,8 +138,6 @@
 
       <a class="topic topic-3" href="topic-3.html">
         <div class="topic-frame">
-          <div class="topic-white-border"></div>
-
           <div class="topic-video-mask">
             <video
               src="./assets/videos/3.mp4"

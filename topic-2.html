@@ -79,42 +79,25 @@
 
       .video-container {
         position: absolute;
-        top: 47%;
+        top: 50.4%;
         left: 50%;
-        width: calc(56 * var(--u));
-        height: calc(41.6 * var(--u));
+        width: calc(42.3 * var(--u));
+        height: calc(29.9 * var(--u));
         transform: translate(-50%, -50%);
         z-index: 5;
       }
 
-      .dots{
-        position: absolute;
-        width: 22%;
-        display: block;
-        object-fit: contain;
-        top: calc(33 * var(--u));
-        left: calc(36 * var(--u));
-        z-index: 1000;
-      }
 
-      .video-border-layer,
+      /* plain rectangle with a #ffd19a border (replaces the old cloud shape) */
       .video-mask-layer {
         position: absolute;
         inset: 0;
-
-        clip-path: url(#cloud-clip);
-      }
-
-      .video-border-layer {
-        background: #f6cb99;
-        transform: scale(1.04);
-        z-index: 1;
-      }
-
-      .video-mask-layer {
-        transform: scale(1);
         z-index: 2;
         overflow: hidden;
+        box-sizing: border-box;
+        border: 0.6vw solid #ffd19a;
+        border-radius: 2.6vw;
+        box-shadow: 0 0 1vw rgba(255, 209, 154, 0.6);
       }
 
       .videoSwiper {
@@ -137,7 +120,7 @@
 
       .nav-btn {
         position: absolute;
-        top: 47%;
+        top: 50.4%;
         width: 3.5vw;
         height: 3.5vw;
         padding: 0;
@@ -164,11 +147,11 @@
       }
 
       .prev-btn {
-        left: 21vw;
+        left: 18.6vw;
       }
 
       .next-btn {
-        right: 21vw;
+        right: 18.6vw;
       }
 
       .content-text {
@@ -243,7 +226,6 @@
   </head>
 
   <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="cloud-clip" clipPathUnits="objectBoundingBox"><path transform="translate(0.12092 0) scale(0.00080570 0.00108460)" d="M174.269 652.779C144.944 606.032 147.948 548.337 177.192 506.286C106.512 425.751 163.473 300.235 255.725 291.081C247.172 197.705 357.921 124.31 440.154 167.919C505.876 99.8109 639.757 117.74 669.112 221.96C734.591 198.99 798.448 278.765 759.848 338.632C834.566 398.528 826.979 521.815 748.282 548.412C795.406 644.657 695.007 743.478 606.03 696.26C597.137 790.688 456.41 828.198 392.636 748.556C355.934 790.62 275.625 775.668 260.268 712.506C225.98 705.456 194.486 684.709 174.235 652.428L174.269 652.779Z"/></clipPath></defs></svg>
     <a class="home-button home-btn" href="index.html">
       <img src="./assets/images/home-btn.png" alt="" />
     </a>
@@ -270,15 +252,13 @@
       </button>
 
       <div class="video-container">
-         <img class="dots" src="./assets/images/dots.png" alt="">
-        <div class="video-border-layer"></div>
 
         <div class="video-mask-layer">
           <div class="swiper videoSwiper">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
                 <video
-                  src="./assets/videos/topic-2/topic 3_P2_SP1 v1.mp4"
+                  src="./assets/videos/topic-2/1.mp4"
                   preload="auto"
                   muted
                   loop
@@ -288,7 +268,7 @@
 
               <div class="swiper-slide">
                 <video
-                  src="./assets/videos/topic-2/topic 3_P2_SP2.mp4"
+                  src="./assets/videos/topic-2/2.mp4"
                   preload="none"
                   muted
                   loop
@@ -298,7 +278,7 @@
 
               <div class="swiper-slide">
                 <video
-                  src="./assets/videos/topic-2/make_suttle_mothin_simple._202605041812.mp4"
+                  src="./assets/videos/topic-2/3.mp4"
                   preload="none"
                   muted
                   loop
