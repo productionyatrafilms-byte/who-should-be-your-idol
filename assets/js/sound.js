@@ -67,7 +67,7 @@
       if (t.closest(".english, .hindi, .gujrati")) return;
 
       /* slide arrows */
-      if (t.closest(".nav-btn")) {
+      if (t.closest(".nav-btn, .examples-link")) {
         play("swiper");
         return;
       }
