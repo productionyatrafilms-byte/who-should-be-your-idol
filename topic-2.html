@@ -367,6 +367,7 @@
           font-size: ${getComputedStyle(p).fontSize};
           font-family: ${getComputedStyle(p).fontFamily};
           font-weight: ${getComputedStyle(p).fontWeight};
+    letter-spacing: ${getComputedStyle(p).letterSpacing};
           padding: 0;
           margin: 0;
         `;
@@ -378,7 +379,7 @@
         const vwUnit = window.innerWidth / 100;
         const minW = 10 * vwUnit;
         const maxW = 56 * vwUnit;
-        const newWidth = Math.min(maxW, Math.max(minW, textWidth + 4.5 * vwUnit));
+        const newWidth = Math.min(maxW, Math.max(minW, textWidth + 5.5 * vwUnit));
 
         document.querySelector(".content-text").style.width = newWidth + "px";
       }
@@ -405,6 +406,31 @@
       textSwiper.on("slideChangeTransitionEnd", () => {
         resizeContentBox();
       });
+
+      /* Re-measure the box whenever the text, the language or the
+         font changes, so the label is never cut off. */
+      let resizeQueued = false;
+      function queueResize() {
+        if (resizeQueued) return;
+        resizeQueued = true;
+        requestAnimationFrame(() => {
+          resizeQueued = false;
+          resizeContentBox();
+        });
+      }
+
+      new MutationObserver(queueResize).observe(
+        document.querySelector(".textSwiper"),
+        { childList: true, subtree: true, characterData: true }
+      );
+      new MutationObserver(queueResize).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-lang"],
+      });
+      if (document.fonts) {
+        document.fonts.ready.then(queueResize);
+        document.fonts.addEventListener("loadingdone", queueResize);
+      }
 
       window.addEventListener("load", () => {
         playCurrentVideo();
