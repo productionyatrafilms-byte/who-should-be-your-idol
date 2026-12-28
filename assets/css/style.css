@@ -439,10 +439,10 @@ main.hover-topic-3 .eye-2 {
 }
 
 /* the width is the same at rest and on hover, so the text never re-wraps while it slides.
-   boxes are wide enough for a two-line title; the near edge stays 1.5vw from the container */
+   the side boxes stay narrow enough to remain on screen, even with the 1.08 hover zoom */
 .topic-1 span {
   text-align: right;
-  width: 17vw;
+  width: 14vw;
 }
 
 .topic-2 span {
@@ -452,11 +452,11 @@ main.hover-topic-3 .eye-2 {
 
 .topic-3 span {
   text-align: left;
-  width: 17vw;
+  width: 15vw;
 }
 
 .topic-1:hover span {
-  left: -10vw;
+  left: -8vw;
 }
 
 .topic-2:hover span {
@@ -464,7 +464,7 @@ main.hover-topic-3 .eye-2 {
 }
 
 .topic-3:hover span {
-  left: 31.5vw;
+  left: 29.5vw;
 }
 
 .pages {

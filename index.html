@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-page">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -72,6 +72,34 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* 16:9 stage that follows the screen width. When the window is shorter than that, the page
+       scrolls vertically instead of shrinking the content (same as What is Samayik). */
+    html.home-page {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    html.home-page::-webkit-scrollbar {
+      display: none;
+    }
+
+    .home-page body {
+      position: relative;
+      height: max(100vh, 56.25vw);
+      background-attachment: scroll;
+      overflow: hidden;
+    }
+
+    /* these scroll with the page instead of staying pinned to the window */
+    .home-page main,
+    .home-page .page-title,
+    .home-page .home-btn,
+    .home-page .language-container {
+      position: absolute;
     }
   </style>
 
@@ -152,20 +180,6 @@
         </div>
       </a>
     </main>
-
-    <script>
-      /* the layout is a 16:9 composition: on shorter windows scale it down so nothing is cut off at the top */
-      (function () {
-        const stage = document.querySelector("main");
-        function fit() {
-          const s = Math.min(1, window.innerHeight / ((window.innerWidth * 9) / 16));
-          stage.style.transformOrigin = "50% 100%";
-          stage.style.transform = "translateX(-50%) scale(" + s + ")";
-        }
-        fit();
-        window.addEventListener("resize", fit);
-      })();
-    </script>
 
     <script>
       const main = document.querySelector("main");
